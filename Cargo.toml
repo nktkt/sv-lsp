@@ -1,0 +1,44 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/sv-lsp-server",
+    "crates/sv-syntax",
+    "crates/sv-semantic",
+    "crates/sv-index",
+    "crates/sv-vfs",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.86"
+license = "Apache-2.0 OR MIT"
+repository = "https://github.com/example/sv-lsp"
+
+[workspace.dependencies]
+# LSP
+tower-lsp = "0.20"
+tokio = { version = "1.38", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Logging / errors
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+anyhow = "1"
+thiserror = "1"
+
+# Syntax
+tree-sitter = "0.25"
+tree-sitter-systemverilog = "0.3"
+
+# Index / incremental
+# salsa: deferred to v0.2 — see sv-index/src/lib.rs for the manual cache.
+dashmap = "5"
+
+# Utility
+camino = "1"
+url = "2"
+ropey = "1.6"
+rustc-hash = "1"
+walkdir = "2"

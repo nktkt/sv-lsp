@@ -1,0 +1,16 @@
+/target
+**/*.rs.bk
+Cargo.lock.bak
+
+# VS Code extension
+editors/vscode/node_modules
+editors/vscode/out
+editors/vscode/*.vsix
+
+# Editor
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store

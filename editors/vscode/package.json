@@ -1,0 +1,58 @@
+{
+  "name": "sv-lsp-vscode",
+  "displayName": "SystemVerilog (sv-lsp)",
+  "description": "SystemVerilog IDE features powered by sv-lsp",
+  "version": "0.1.0",
+  "publisher": "sv-lsp",
+  "engines": {
+    "vscode": "^1.86.0"
+  },
+  "categories": ["Programming Languages"],
+  "activationEvents": [
+    "onLanguage:systemverilog",
+    "onLanguage:verilog"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "systemverilog",
+        "aliases": ["SystemVerilog", "systemverilog"],
+        "extensions": [".sv", ".svh"]
+      },
+      {
+        "id": "verilog",
+        "aliases": ["Verilog", "verilog"],
+        "extensions": [".v", ".vh"]
+      }
+    ],
+    "configuration": {
+      "title": "sv-lsp",
+      "properties": {
+        "sv-lsp.serverPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the sv-lsp binary. If empty, the bundled binary or `sv-lsp` on PATH is used."
+        },
+        "sv-lsp.trace.server": {
+          "type": "string",
+          "enum": ["off", "messages", "verbose"],
+          "default": "off",
+          "description": "Traces JSON-RPC traffic with the server."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.86.0",
+    "typescript": "^5.4.0"
+  }
+}

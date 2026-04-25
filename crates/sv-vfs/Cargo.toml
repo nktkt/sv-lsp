@@ -1,0 +1,14 @@
+[package]
+name = "sv-vfs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+camino.workspace = true
+url.workspace = true
+ropey.workspace = true
+rustc-hash.workspace = true
+dashmap.workspace = true
+tracing.workspace = true
+thiserror.workspace = true

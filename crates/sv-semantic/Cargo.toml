@@ -1,0 +1,12 @@
+[package]
+name = "sv-semantic"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+tracing.workspace = true
+
+# slang FFI will live here. v0.1 ships a stub interface so downstream code
+# can be written against it without a C++ build.
